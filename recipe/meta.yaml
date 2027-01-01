@@ -1,6 +1,4 @@
-{% set version = "0.2.2" %}
-{% set posix = 'm2-' if win else '' %}
-{% set native = 'm2w64-' if win else '' %}
+{% set version = "0.3.0" %}
 
 package:
   name: r-geoprocessor
@@ -11,32 +9,26 @@ source:
   sha256: f2d33e60519e2bfce5c2fd25bc83d31048089a0588787f9be4421133f6287db0
 
 build:
-  merge_build_host: true  # [win]
-  number: 2
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
     - lib/
 
 requirements:
-  build:
-    - {{ posix }}filesystem        # [win]
-    - {{ posix }}git
-    - {{ posix }}zip               # [win]
-    - cross-r-base {{ r_base }}    # [build_platform != target_platform]
   host:
     - r-base
     - r-abind
     - r-gdalutils
     - r-rgdal
-    - r-sp
+    - r-sp <2
     - r-transformer >=1.6.1
   run:
     - r-base
     - r-abind
     - r-gdalutils
     - r-rgdal
-    - r-sp
+    - r-sp <2
     - r-transformer >=1.6.1
 
 test:
@@ -50,7 +42,6 @@ about:
   doc_url: https://github.com/SantanderMetGroup/geoprocessoR
   dev_url: https://github.com/SantanderMetGroup/geoprocessoR
   license: GPL-3.0-or-later
-  license_family: GPL3
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/GPL-3
 
@@ -58,7 +49,7 @@ extra:
   recipe-maintainers:
     - conda-forge/r
     - cofinoa
-
+    - mariadlor
 
 # Package: geoprocessoR
 # Depends: R(>= 3.1.0), transformeR(>= 1.6.1),
