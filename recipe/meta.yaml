@@ -19,16 +19,16 @@ requirements:
   host:
     - r-base
     - r-abind
-    - r-gdalutils
-    - r-rgdal
+    - r-sf
     - r-sp <2
+    - r-stars
     - r-transformer >=1.6.1
   run:
     - r-base
     - r-abind
-    - r-gdalutils
-    - r-rgdal
+    - r-sf
     - r-sp <2
+    - r-stars
     - r-transformer >=1.6.1
 
 test:
